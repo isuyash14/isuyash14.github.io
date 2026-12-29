@@ -1,2 +1,4 @@
 User-agent: *
 Disallow: /investor-deck.html
+
+Sitemap: https://suyashsingh.com/sitemap.xml
