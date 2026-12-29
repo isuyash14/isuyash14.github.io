@@ -194,3 +194,4 @@ body:not(.lit) #note input{color-scheme:dark}
 .fol,#summary,#contact{border-color:color-mix(in srgb,var(--acf) 45%,var(--ln));background:radial-gradient(90% 130% at 100% 0,color-mix(in srgb,var(--acf) 32%,transparent),transparent 62%),radial-gradient(60% 90% at 0 100%,color-mix(in srgb,var(--acf) 14%,transparent),transparent 70%),var(--tile)}
 /* an opened tile gets the same edge; the glow is a set size so tall pages don't turn all blue, and it stays put as you scroll */
 #card{border-color:color-mix(in srgb,var(--acf) 45%,var(--ln));background:radial-gradient(70% 460px at 100% 0,color-mix(in srgb,var(--acf) 32%,transparent),transparent 72%),radial-gradient(50% 340px at 0 100%,color-mix(in srgb,var(--acf) 14%,transparent),transparent 72%),var(--tile)}
+.foot{grid-column:1/-1;text-align:center;font-size:13.5px;order:99}.foot a{color:var(--dim)}
