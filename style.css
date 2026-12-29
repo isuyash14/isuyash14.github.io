@@ -203,3 +203,10 @@ body:not(.lit) #note input{color-scheme:dark}
 
 /* reply on X, under every short post */
 .onx{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:6px}.onx a{font-size:14.5px}#feed .in .onx .rx,.post>div .onx .rx,.say .onx .rx{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--acf) 22%,var(--up));border:1px solid color-mix(in srgb,var(--acf) 45%,var(--ln));border-radius:10px;padding:8px 13px;font-weight:500;line-height:1.3}.onx .rx:hover{border-color:var(--ac)!important}.onx a:not(.rx){color:var(--ac);text-underline-offset:3px;padding:8px 0}
+/* the follow buttons stand out: Aurora colors flow across X, LinkedIn and Substack */
+.follow{--a1:#5ee7ff;--a2:#7f8cff;--a3:#c77dff;--a4:#ff7ac6;--on:#0b0c10}.lit .follow{--a1:#007fb3;--a2:#4a5cff;--a3:#9333ea;--a4:#d02a80;--on:#fff}
+.follow li{--f:var(--a1);--t:var(--a2)}.follow li:nth-child(2){--f:var(--a2);--t:var(--a3)}.follow li:nth-child(3){--f:var(--a3);--t:var(--a4)}
+.follow li a{border:1.5px solid transparent;background:linear-gradient(90deg,color-mix(in srgb,var(--f) 20%,var(--tile)),color-mix(in srgb,var(--t) 20%,var(--tile))) padding-box,linear-gradient(90deg,var(--f),var(--t)) border-box;box-shadow:0 3px 18px -6px color-mix(in srgb,var(--t),transparent 35%);transition:box-shadow .2s,transform .2s}
+.follow li a:hover{color:var(--on);border-color:transparent;background:linear-gradient(90deg,var(--f),var(--t)) border-box;box-shadow:0 6px 24px -4px color-mix(in srgb,var(--t),transparent 25%);transform:translateY(-1px)}
+.follow li a:focus-visible{outline:2px solid var(--t);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.follow li a{transition:none}.follow li a:hover{transform:none}}
