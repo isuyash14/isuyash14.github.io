@@ -42,7 +42,7 @@ if($('#coaching')){$('#coaching').insertAdjacentHTML('beforeend',`<p class="sub"
 /* skills */
 $('#cloud').innerHTML=cloud(TOP);drift($('#cloud'));
 /* patents, portfolio */
-$('#certs').innerHTML=PT.map((c,i)=>`<a class="cert" href="#patents/${c.id}"><div><h3>${c.t}</h3><p>${c.full}</p></div>${seal('s'+i)}<p class="why">${c.why}</p></a>`).join('');
+$('#certs').innerHTML=PT.map((c,i)=>`<a class="cert" href="#patents/${c.id}"><div><h3>${c.t}</h3><p>${c.full}</p></div>${seal('s'+i)}</a>`).join('');
 $('#jobs').innerHTML=JOB.map(j=>`<a href="#career/${j[0]}"><h3>${j[1]}</h3><span><em>${j[2]}, ${j[3]}</em><em>${j[4]}</em></span></a>`).join('');
 $('#wins').innerHTML=wins(4);
 const wave=()=>$('#guy').innerHTML=`<svg viewBox="-125 -345 330 345"><g>${guy('wave')}</g></svg>`;wave();$('#contact').addEventListener('pointerenter',wave);

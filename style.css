@@ -182,8 +182,8 @@ nav{width:max-content}
 .askpage .seg{max-width:340px;margin:20px 0 6px}.askpage .seg button{padding:9px 8px;font-size:15px}
 #after{outline:0;margin-top:22px}#after h3{font-size:22px;margin-bottom:6px}#after>p{color:var(--dim)}#after p b{color:var(--ink);font-weight:500}.ways{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}.link{border:0;background:none;padding:0;font:inherit;color:var(--ac);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 body:not(.lit) #note input{color-scheme:dark}
-/* patents: what each one solves */
-.cert .why{grid-column:1/-1;color:var(--ink);margin-top:4px;text-wrap:pretty}
+/* patents: with only a name and title, the seal gets bigger */
+.cert{grid-template-columns:1fr 84px;gap:16px}.cert .seal{width:84px}.cert h3{font-size:22px}.cert p{font-size:15px;margin-top:4px;text-wrap:balance}
 /* speaking and awards */
 .spk{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 44px;align-items:center}.spk .btn{margin-top:18px}.wins{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px 26px}.wins li{border-top:2px solid var(--ac);padding-top:12px}.wins b{display:block;font-size:20px;font-weight:600;letter-spacing:-.02em}.wins span{display:block;font-size:14.5px;line-height:1.4;margin-top:3px}.wins small{color:var(--dim);font-size:13.5px}.spk #wins{padding-right:34px}#card .wins{grid-template-columns:repeat(3,1fr);margin-top:6px}
 .hq .facts{grid-template-columns:repeat(3,auto);justify-content:start;gap:12px 44px}
