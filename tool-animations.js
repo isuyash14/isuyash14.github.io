@@ -46,7 +46,7 @@
   const BASE_CSS = `
   :host{display:block;container-type:inline-size;
     --bg:#0b0c0e;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);
-    --dim:rgba(255,255,255,.58);--faint:rgba(255,255,255,.34);
+    --dim:rgba(255,255,255,.66);--faint:rgba(255,255,255,.5);
     --blue:#2f6bff;--sky:#6d9bff;--green:#22c55e;--red:#ef4444;--amber:#f59e0b;
     --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
     --display:var(--site-display,"Bebas Neue",Impact,"Arial Narrow",sans-serif);--dw:var(--site-display-weight,400);
@@ -204,6 +204,19 @@
     .stg.on b{visibility:visible;overflow:visible}
     .stg .tr{margin:8px -6px 0}
   }
+    /* wide enough to sit side by side: less empty space, smaller headings, larger labels */
+  @container (min-width:821px){
+    .bar{padding:7px 16px;font-size:9.4px}
+    .badge{font-size:9.4px}
+    .stg{padding:8px 14px 0}.stg small{font-size:9.4px;margin-bottom:3px}.stg b{font-size:14px}.stg .tr,.stg div{margin-top:7px}
+    .foot>div{padding:8px 16px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.foot b{font-size:18px;margin:0}.foot span{font-size:9.2px;letter-spacing:.1em}
+
+    .col{padding:10px 14px}.col h4{font-size:9.2px;margin-bottom:8px}.job{font-size:11.5px}.eng,.pill{font-size:9px}
+    .term,.rows,.matchln{font-size:10.2px}.term{min-height:96px;padding:8px 10px}.gate{font-size:9.4px;padding:5px 9px;letter-spacing:.03em;gap:3px 8px}.gate b{font-size:12px}
+    .card{margin:6px 0 2px;padding:7px 11px}.card .cb{margin-top:6px}.card .who{margin-top:4px}
+    .res{padding-top:8px;display:flex;align-items:baseline;gap:3px 10px;flex-wrap:wrap}.res b{font-size:18px;letter-spacing:.04em;margin:0}.res span{font-size:9.2px;letter-spacing:.1em}
+  }
+  @container (min-width:821px) and (max-width:1000px){.col{min-height:calc(var(--colh)*1.08)}}
   `;
 
   class AtlasBase extends AnimBase {
@@ -325,7 +338,7 @@
         badge: "AS BUILT · RULES ENGINE", badgeCls: "",
         aria: "Atlas as built: a scheduled scan finds a failed task, a rules dictionary classifies the error, a bounded playbook resolves it, risky changes go to a one-tap approval card, and Pluto validates before redeploying. Unknown failures go to human review and become new rules.",
         stages: [["DETECT"], ["CLASSIFY"], ["RESOLVE"], ["APPROVE"], ["REDEPLOY"], ["LEARN", "loop"]],
-        cols: "1.1fr 1fr 1fr", colh: 370, colhm: 300,
+        cols: ".95fr 1fr 1.12fr", colh: 318, colhm: 300,
         columns: `
           <div class="col">
             <h4>FAILED TASK · CRON SCAN</h4>
@@ -499,6 +512,10 @@
   .auth.green{color:var(--green)} .auth.amber{color:var(--amber)} .auth.red{color:var(--red)}
   .note{font-size:9.5px;color:#fde68a;margin-top:6px;min-height:14px}
   .note:not(:empty)::before{content:"⚑ ";color:var(--amber)}
+    @container (min-width:821px){
+    .agent{font-size:15px;min-height:15px;margin-bottom:5px}.chip{font-size:9px;margin-bottom:7px}.trace{font-size:9.8px;line-height:1.42;gap:2px;padding:7px 10px}.json{font-size:9.6px;line-height:1.6;padding:7px 10px}
+    .auth{margin-bottom:5px}.note{margin-top:4px}.tier{font-size:8.4px;letter-spacing:.06em}.tier b{font-size:13px}.rows{gap:3px}
+  }
   `;
 
   // cfg: { tag, aria, foot, agents[[stage,name,chip]], keys{...}, px{...}, hypWord, open(s), plan(s), scenarios[] }
@@ -509,7 +526,7 @@
       this.shell({
         tag: c.tag, badge: "PROPOSED DESIGN · NOT DEPLOYED", badgeCls: "prop", aria: c.aria,
         stages: c.agents.map(([s]) => [s]),
-        cols: "1fr 1.15fr 1fr", colh: 500, colhm: 470,
+        cols: "1.12fr 1fr 1.1fr", colh: 440, colhm: 470,
         columns: `
           <div class="col">
             <h4>ACTIVE AGENT</h4>
@@ -882,7 +899,7 @@
         badge: "AS BUILT · IN PRODUCTION", badgeCls: "",
         aria: "Pluto as built: an engineer submits a change with one click; Pluto runs review, validation and compliance gates, sends failures back to the author with the exact fix, then deploys and verifies in minutes instead of a multi-day manual process.",
         stages: [["SUBMIT"], ["REVIEW"], ["VALIDATE"], ["COMPLY"], ["DEPLOY"], ["VERIFY"]],
-        cols: "1.1fr 1fr 1fr", colh: 340, colhm: 300,
+        cols: "1.1fr 1fr 1fr", colh: 300, colhm: 300,
         columns: `
           <div class="col">
             <h4>CHANGE REQUEST · ONE CLICK</h4>
@@ -1106,6 +1123,10 @@
   .rep{font-size:8.5px;letter-spacing:.12em;color:var(--faint);margin:4px 0 8px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
   .rep b{font-family:var(--display);font-weight:var(--dw);font-size:18px;letter-spacing:.06em;color:var(--amber)}
   .src2{font-size:8px;letter-spacing:.12em;color:var(--faint);margin-top:2px}
+    @container (min-width:821px){
+    .term{min-height:64px}.cnt{margin-bottom:7px}.cnt div{font-size:9px;letter-spacing:.1em}.cnt b{font-size:17px}.grid{margin-bottom:8px}.lane h5{font-size:9.2px;letter-spacing:.12em}.lane p{font-size:9.8px}
+    .log{font-size:9.4px}.log .hd{font-size:8.6px}.par div{font-size:9px;letter-spacing:.04em;grid-template-columns:128px 1fr 30px}.rep{font-size:9.2px;letter-spacing:.06em}.rep b{font-size:15px;letter-spacing:.02em}.src2{font-size:9px;letter-spacing:.06em}
+  }
   `;
 
   class AtlasOpsAnim extends AtlasBase {
@@ -1116,7 +1137,7 @@
         badge: "PRODUCTION · TWO LANES", badgeCls: "",
         aria: "Atlas operations: failures from over 100,000 daily tasks are categorized, routed to a batch lane for non-SLA tasks or a ten-minute micro-batch lane for SLA tasks, resolved by action modules, written to an operations log, and shown on a dashboard that replaced manual reporting.",
         stages: [["INGEST"], ["CATEGORIZE"], ["ROUTE"], ["ACT"], ["LOG"], ["REPORT"]],
-        cols: "1fr 1fr 1.05fr", colh: 400, colhm: 360,
+        cols: "1fr 1fr 1.05fr", colh: 328, colhm: 360,
         columns: `
           <div class="col">
             <h4>FAILURE FEED · 8 WAREHOUSES</h4>
@@ -1246,8 +1267,8 @@
       this.shadowRoot.innerHTML = `
       <style>
         :host{display:block;--mono:"Geist Mono",ui-monospace,Menlo,monospace}
-        .tg{display:flex;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:14px}
-        button{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.15em;border:0;cursor:pointer;padding:.7rem 1.1rem;background:transparent;color:rgba(255,255,255,.4);border-bottom:2px solid transparent;transition:all .2s}
+        .tg{display:flex;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:4px}
+        button{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.12em;border:0;cursor:pointer;padding:.5rem 1rem;background:transparent;color:rgba(255,255,255,.55);border-bottom:2px solid transparent;transition:all .2s}
         button[aria-pressed="true"]{background:rgba(0,82,204,.25);color:#fff;border-bottom-color:#0052cc}
         button:focus-visible{outline:1px solid #60a5fa;outline-offset:-1px}
         button small{font-size:.8em;opacity:.6;margin-left:.5em;letter-spacing:.1em}
@@ -1278,11 +1299,11 @@
   const W = 120, H = 38, DY = 18;
   const NODES = [
     { id: "oo", name: "ods_orders", x: 6, y: 0 },
-    { id: "ou", name: "ods_users", x: 6, y: 94 },
-    { id: "oa", name: "ods_ad_events", x: 6, y: 188 },
-    { id: "wo", name: "dwd_orders_di", x: 160, y: 40 },
-    { id: "wa", name: "dwd_ad_events_di", x: 160, y: 148 },
-    { id: "dm", name: "dm_revenue_daily", x: 314, y: 94 },
+    { id: "ou", name: "ods_users", x: 6, y: 72 },
+    { id: "oa", name: "ods_ad_events", x: 6, y: 144 },
+    { id: "wo", name: "dwd_orders_di", x: 160, y: 30 },
+    { id: "wa", name: "dwd_ad_events_di", x: 160, y: 114 },
+    { id: "dm", name: "dm_revenue_daily", x: 314, y: 72 },
   ].map((n) => ({ ...n, y: n.y + DY }));
   const EDGES = [["oo", "wo"], ["ou", "wo"], ["ou", "wa"], ["oa", "wa"], ["wo", "dm"], ["wa", "dm"]];
   const DQ = ["FRESHNESS", "NULL-RATE", "REF. INTEGRITY", "VOLUME ANOMALY"];
@@ -1291,11 +1312,11 @@
   .main{display:grid;grid-template-columns:1.45fr 1fr;border-bottom:1px solid var(--line)}
   .dag{padding:14px 12px 10px;border-right:1px solid var(--line);min-width:0}
   .dag svg{width:100%;height:auto;display:block;overflow:visible}
-  .colh{font-size:7px;letter-spacing:.24em;fill:var(--faint)}
+  .colh{font-size:7.6px;letter-spacing:.2em;fill:var(--faint)}
   .node .box{fill:rgba(255,255,255,.02);stroke:rgba(255,255,255,.16);stroke-width:1;transition:stroke .3s,fill .3s}
   .node .dot{fill:rgba(255,255,255,.22);transition:fill .3s}
   .node .nm{font-size:8.6px;fill:#fff}
-  .node .st{font-size:6.8px;letter-spacing:.14em;fill:var(--faint);transition:fill .3s}
+  .node .st{font-size:7.4px;letter-spacing:.1em;fill:var(--faint);transition:fill .3s}
   .node.run .box{stroke:var(--sky)} .node.run .dot{fill:var(--sky);animation:blink 1s infinite} .node.run .st{fill:var(--sky)}
   .node.done .box{stroke:rgba(34,197,94,.5)} .node.done .dot{fill:var(--green)} .node.done .st{fill:var(--green)}
   .node.stall .box{stroke:var(--amber);fill:rgba(245,158,11,.07)} .node.stall .dot{fill:var(--amber);animation:blink .45s infinite} .node.stall .st{fill:var(--amber)}
@@ -1309,8 +1330,8 @@
   .edge.ok{stroke:rgba(34,197,94,.45)}
   .edge.blocked{stroke:var(--amber);stroke-dasharray:2 4}
   @keyframes flow{to{stroke-dashoffset:-16}}
-  .tgt{font-size:7px;letter-spacing:.2em;fill:var(--sky)}
-  .dq text{font-size:7px;letter-spacing:.16em;fill:var(--green);opacity:0;transition:opacity .3s}
+  .tgt{font-size:7.6px;letter-spacing:.16em;fill:var(--sky)}
+  .dq text{font-size:7.6px;letter-spacing:.12em;fill:var(--green);opacity:0;transition:opacity .3s}
   .dq text.on{opacity:1}
   .scan{opacity:0;transition:opacity .4s}
   .scanning .scan{opacity:1;animation:sweep 2.8s linear infinite}
@@ -1374,6 +1395,20 @@
     .lines{flex:none;min-height:0;height:350px}
     .ticks span:nth-child(even){visibility:hidden}
   }
+    /* wide enough to sit side by side: less empty space, smaller headings, larger labels */
+  @container (min-width:821px){
+    .bar{padding:7px 16px;font-size:9.4px}
+    .badge{font-size:9.4px}
+    .stg{padding:8px 14px 0}.stg small{font-size:9.4px;margin-bottom:3px}.stg b{font-size:14px}.stg .tr,.stg div{margin-top:7px}
+    .foot>div{padding:8px 16px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.foot b{font-size:18px;margin:0}.foot span{font-size:9.2px;letter-spacing:.1em}
+
+    .main{grid-template-columns:1.12fr 1fr}.dag{padding:10px 12px 8px}.log{padding:10px 16px}.log h4{font-size:9.2px;margin-bottom:9px}
+    .ln{font-size:10.2px;grid-template-columns:38px 38px 1fr}.lv{font-size:9px}.lines{gap:6px;min-height:0}
+    .msg{padding:9px 13px;bottom:8px}.mh{margin-bottom:5px}.av{width:24px;height:24px;font-size:13px}.mb{margin-bottom:6px}.todo{gap:3px;padding:6px 10px;margin-bottom:8px}.ack{margin-top:4px}
+    .dag{display:grid;align-content:center}
+    .tl{padding:9px 16px 8px}.tl-head{font-size:9.2px;margin-bottom:23px}.ticks{margin-top:7px;font-size:8.8px}.sla{top:-9px}.sla em{font-size:8.8px;top:-13px}
+  }
+  @container (min-width:821px) and (max-width:1000px){.log{min-height:292px}}
   `;
 
   const fmt = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(Math.round(m % 60)).padStart(2, "0")}`;
@@ -1616,6 +1651,15 @@
   .chips{position:absolute;left:0;right:0;bottom:0;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
   .chips button{font:500 14px/1 var(--display);padding:9px 13px;border-radius:10px;border:0;cursor:pointer;background:var(--up);color:var(--dim2)}.chips button[aria-pressed=true]{background:var(--ink);color:var(--tile)}
   @container (max-width:560px){canvas{height:470px}.stg{padding:9px 6px 0}.stg small{font-size:7px;letter-spacing:.1em}.stg b{font-size:11.5px;letter-spacing:0;visibility:hidden}.stg.on b{visibility:visible}.stg div{margin:8px -6px 0}}
+    /* wide enough to sit side by side: less empty space, smaller headings, larger labels */
+  @container (min-width:821px){
+    .bar{padding:7px 16px;font-size:9.4px}
+    .badge{font-size:9.4px}
+    .stg{padding:8px 14px 0}.stg small{font-size:9.4px;margin-bottom:3px}.stg b{font-size:14px}.stg .tr,.stg div{margin-top:7px}
+    .foot>div{padding:8px 16px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.foot b{font-size:18px;margin:0}.foot span{font-size:9.2px;letter-spacing:.1em}
+
+    .say{min-height:36px;padding:7px 16px;font-size:14px}canvas{height:236px}.mini canvas{height:100%}.cap{font-size:12.5px;padding-bottom:8px;min-height:26px}
+  }
   `;
   const clamp = (v) => Math.max(0, Math.min(1, v));
   const mix = (a, b, p) => a + (b - a) * p;
