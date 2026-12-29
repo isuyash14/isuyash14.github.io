@@ -195,3 +195,8 @@ body:not(.lit) #note input{color-scheme:dark}
 /* an opened tile gets the same edge; the glow is a set size so tall pages don't turn all blue, and it stays put as you scroll */
 #card{border-color:color-mix(in srgb,var(--acf) 45%,var(--ln));background:radial-gradient(70% 460px at 100% 0,color-mix(in srgb,var(--acf) 32%,transparent),transparent 72%),radial-gradient(50% 340px at 0 100%,color-mix(in srgb,var(--acf) 14%,transparent),transparent 72%),var(--tile)}
 .foot{grid-column:1/-1;text-align:center;font-size:13.5px;order:99}.foot a{color:var(--dim)}
+
+/* blue on every tile: full on summary, follow and contact (above), about half on the next four, a hint on the rest */
+#platforms,#thoughts,#leadership,#patents{border-color:color-mix(in srgb,var(--acf) 28%,var(--ln));background:radial-gradient(90% 130% at 100% 0,color-mix(in srgb,var(--acf) 17%,transparent),transparent 62%),radial-gradient(60% 90% at 0 100%,color-mix(in srgb,var(--acf) 7%,transparent),transparent 70%),var(--tile)}
+#places,#projects,#career,#speaking,#coaching,#skills{border-color:color-mix(in srgb,var(--acf) 14%,var(--ln));background:radial-gradient(90% 130% at 100% 0,color-mix(in srgb,var(--acf) 8%,transparent),transparent 62%),radial-gradient(60% 90% at 0 100%,color-mix(in srgb,var(--acf) 3%,transparent),transparent 70%),var(--tile)}
+#summary:hover,#contact:hover,#platforms:hover,#thoughts:hover,#leadership:hover,#patents:hover,#places:hover,#projects:hover,#career:hover,#speaking:hover,#coaching:hover,#skills:hover{border-color:color-mix(in srgb,var(--acf) 65%,var(--ln))}
