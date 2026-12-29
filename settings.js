@@ -3,5 +3,5 @@
    calendar: your booking page address (Google Calendar, Calendly or Cal.com). With it, Book a call shows your free times. */
 const SETTINGS={
  inbox:'',
- calendar:''
+ calendar:'https://calendly.com/isuyash14/30min'
 };
