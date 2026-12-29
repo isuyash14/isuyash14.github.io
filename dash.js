@@ -54,12 +54,14 @@ $$('main>.t').forEach(t=>{const n=t.id;t.insertAdjacentHTML('beforeend',`<a clas
 let from=null,opened=null,here=location.hash;
 const where=()=>{let[id,sub]=decodeURIComponent(here.slice(1)).split('/');if(id=='platforms')id=PID[curP];if(id=='resume'||id=='ask')id='contact';if(id=='portfolio')id='career';return[id,sub]};
 const fill=(el,id,P)=>{el.innerHTML=`<button class="shut" aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button><div class="wrap">${P.html}</div>`;el.className=PF[id]?'wide':'';el.setAttribute('aria-label',P.t);el.dataset.tile=P.tile};
-const paint=(id,sub)=>{const P=PAGE[id]&&PAGE[id]();watch=null;$$('#links a[href^="#"]').forEach(a=>{const k=a.hash.slice(1);k==(P?P.tile:'')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+/* the menu shows where you are, and the tile behind the card is hidden */
+const mark=P=>{$$('#links a[href^="#"]').forEach(a=>{const k=a.hash.slice(1);k==(P?P.tile:'')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});if(P){const now=$('#links a[aria-current]');if(now)$('#links').scrollTo({left:now.offsetLeft-$('#links').offsetLeft-24,behavior:calm?'auto':'smooth'})}},under=(id,P)=>{if(from)document.getElementById(from).style.visibility='';opened=id;from=P.tile;const t=document.getElementById(from),r=t.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-140)t.scrollIntoView({block:'center',behavior:'instant'});t.style.visibility='hidden';};
+const paint=(id,sub)=>{const P=PAGE[id]&&PAGE[id]();watch=null;mark(P);
  if(from)document.getElementById(from).style.visibility='';
  if(!P){$('#links').scrollLeft=0;veil.hidden=true;box.innerHTML='';home.inert=false;document.body.classList.remove('deep');document.title='Suyash Singh, Data Engineering Leader';if(PLAT[curP])PLAT[curP][6]($('#panel .toy'));if(from)document.getElementById(from).querySelector('.open').focus({preventScroll:true});opened=from=null;return}
- opened=id;from=P.tile;const t=document.getElementById(from),r=t.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-140)t.scrollIntoView({block:'center',behavior:'instant'});t.style.visibility='hidden';
+ under(id,P);
  fill(box,id,P);veil.hidden=false;home.inert=true;document.body.classList.add('deep');document.title=P.t+', Suyash Singh';box.scrollTop=0;P.run&&P.run(box);
- const part=sub&&document.getElementById('p-'+sub);if(part&&'open' in part)part.open=true;if(part)part.scrollIntoView({behavior:'instant'});box.querySelector('h2').focus({preventScroll:true});const now=$('#links a[aria-current]');if(now)$('#links').scrollTo({left:now.offsetLeft-$('#links').offsetLeft-24,behavior:calm?'auto':'smooth'})};
+ const part=sub&&document.getElementById('p-'+sub);if(part&&'open' in part)part.open=true;if(part)part.scrollIntoView({behavior:'instant'});box.querySelector('h2').focus({preventScroll:true});};
 /* the tile and the card share one name, so the browser grows one into the other and shrinks it back */
 const route=()=>{endSwipe();const[id,sub]=where(),next=((PAGE[id]&&PAGE[id]())||{}).tile,was=!opened,t=document.getElementById(was?next:from);if(calm||!document.startViewTransition||!t||!was==!!next){paint(id,sub);return}
  (was?t:box).style.viewTransitionName='tile';

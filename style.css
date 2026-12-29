@@ -211,4 +211,7 @@ body:not(.lit) #note input{color-scheme:dark}
 .follow li a:focus-visible{outline:2px solid var(--t);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.follow li a{transition:none}.follow li a:hover{transform:none}}
 /* swipe an opened platform: two tiles share the same spot while one slides out and the other in */
-#page>#card{grid-area:1/1}#card[data-tile=platforms]{touch-action:pan-y pinch-zoom}#page.slide{overflow:clip}#page.slide>#card{will-change:transform}
+#page>#card{grid-area:1/1}main,.roll,.reel,#card:is([data-tile=platforms],[data-tile=career],[data-tile=contact]){touch-action:pan-y pinch-zoom}#page.slide{overflow:clip}#page.slide>#card{will-change:transform}
+/* swiping between Home and Blog: the whole page slides, the menu stays */
+.sliding{overflow-x:clip}.moving.swiping::view-transition-old(root){animation:swipe-out .46s cubic-bezier(.22,1,.36,1) both}.moving.swiping::view-transition-new(root){animation:swipe-in .46s cubic-bezier(.22,1,.36,1) both}
+@keyframes swipe-out{to{transform:translateX(calc(var(--go)*-100%))}}@keyframes swipe-in{from{transform:translateX(calc(var(--go)*100%))}}
