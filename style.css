@@ -175,3 +175,17 @@ nav{width:max-content}
 /* one list of blogs, thoughts and X posts */
 .kind{font-style:normal;font-weight:500;color:var(--ac)}#feed .kind{display:block;font-size:13px}.post .kind{margin-left:8px}.thoughts .reel{margin-top:8px}
 #feed .in{padding:0 0 14px 62px;display:grid;gap:9px;color:var(--dim);font-size:14.5px;line-height:1.5}#feed .in p,#feed .in p:last-child{padding:0;color:inherit}#feed .in ol,.post>div ol{padding-left:19px;margin:0;display:grid;gap:7px}#feed .in b,.post>div b{color:var(--ink);font-weight:500}#feed .in a{color:var(--ac);text-underline-offset:3px}.post>div ol{margin:10px 0;color:var(--dim)}
+/* contact: book a call, or write */
+.btn.alt{background:var(--up);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ln)}
+.cv .go{grid-column:1;align-self:end;display:flex;flex-wrap:wrap;gap:8px;margin:0;position:relative;z-index:1}.cv #guy{grid-row:1/5;margin-bottom:-22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}#note p{display:grid;gap:7px;min-width:0}#note [hidden]{display:none}#note select{font:16px/1.5 var(--d);color:var(--ink);background:var(--page);border:1px solid var(--ln);border-radius:12px;padding:11px 14px;min-width:0}#note select:focus{outline:0;border-color:var(--ac)}#note input{min-width:0;width:100%}#note p.fine{display:block;margin-top:4px}#note a{color:var(--ac);text-underline-offset:3px}#hp{position:absolute;left:-9999px;width:1px!important}
+.askpage .seg{max-width:340px;margin:20px 0 6px}.askpage .seg button{padding:9px 8px;font-size:15px}
+#after{outline:0;margin-top:22px}#after h3{font-size:22px;margin-bottom:6px}#after>p{color:var(--dim)}#after p b{color:var(--ink);font-weight:500}.ways{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}.link{border:0;background:none;padding:0;font:inherit;color:var(--ac);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+body:not(.lit) #note input{color-scheme:dark}
+/* patents: what each one solves */
+.cert .why{grid-column:1/-1;color:var(--ink);margin-top:4px;text-wrap:pretty}
+/* speaking and awards */
+.spk{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 44px;align-items:center}.spk .btn{margin-top:18px}.wins{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px 26px}.wins li{border-top:2px solid var(--ac);padding-top:12px}.wins b{display:block;font-size:20px;font-weight:600;letter-spacing:-.02em}.wins span{display:block;font-size:14.5px;line-height:1.4;margin-top:3px}.wins small{color:var(--dim);font-size:13.5px}.spk #wins{padding-right:34px}#card .wins{grid-template-columns:repeat(3,1fr);margin-top:6px}
+.hq .facts{grid-template-columns:repeat(3,auto);justify-content:start;gap:12px 44px}
+@media(max-width:1080px){.spk{grid-template-columns:1fr}.spk #wins{padding:0}}
+@media(max-width:640px){.wins,#card .wins{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.hq .facts{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px}.cv .go{grid-column:1/-1}.cv #guy{grid-row:1/3;margin-bottom:0}.cv .go .btn{flex:1;text-align:center;white-space:nowrap}}

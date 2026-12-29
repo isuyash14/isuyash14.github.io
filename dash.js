@@ -36,15 +36,15 @@ const PJ=PROJ.map(p=>[p[1],p[4],p[5],p[0]]);
 let pi=0,auto;const pj=i=>{pi=(i+PJ.length)%PJ.length;const e=$('#pj'),p=PJ[pi];e.className='';void e.offsetWidth;e.className='sw';e.innerHTML=`<strong>${p[0]}</strong><h3>${p[1]}</h3><p>${p[2]} <a href="#projects/${p[3]}">Read more</a></p>`;$('#dots').innerHTML=PJ.map((_,j)=>`<i class="${j==pi?'on':''}"></i>`).join('')};pj(0);
 if(!calm)auto=setInterval(()=>{if(!$('#projects').matches(':hover,:focus-within'))pj(pi+1)},5000);$('#prev').onclick=()=>{clearInterval(auto);pj(pi-1)};$('#next').onclick=()=>{clearInterval(auto);pj(pi+1)};
 /* how I lead */
-$('#leadership').insertAdjacentHTML('beforeend',`${how()}<ul class="facts">${TEAM.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ul>`);idea($('#leadership'));
+$('#leadership').insertAdjacentHTML('beforeend',`${how()}<ul class="facts">${TEAM.slice(1).map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ul>`);idea($('#leadership'));
 /* coaching */
-if($('#coaching')){$('#coaching').insertAdjacentHTML('beforeend',`<p class="sub">Stuck on your next step? I’ll help you get there.</p>${ladder()}<ul class="help">${HELP.map(h=>`<li>${h[0]}</li>`).join('')}</ul><a class="btn" href="${ASK}">Ask for a session</a>`);climb($('#coaching'))}
+if($('#coaching')){$('#coaching').insertAdjacentHTML('beforeend',`<p class="sub">Stuck on your next step? I’ll help you get there.</p>${ladder()}<ul class="help">${HELP.map(h=>`<li>${h[0]}</li>`).join('')}</ul><a class="btn" href="#contact/coaching">Ask for a session</a>`);climb($('#coaching'))}
 /* skills */
 $('#cloud').innerHTML=cloud(TOP);drift($('#cloud'));
 /* patents, portfolio */
-$('#certs').innerHTML=PT.map((c,i)=>`<a class="cert" href="#patents/${c.id}"><div><h3>${c.t}</h3><p>${c.full}</p></div>${seal('s'+i)}</a>`).join('');
+$('#certs').innerHTML=PT.map((c,i)=>`<a class="cert" href="#patents/${c.id}"><div><h3>${c.t}</h3><p>${c.full}</p></div>${seal('s'+i)}<p class="why">${c.why}</p></a>`).join('');
 $('#jobs').innerHTML=JOB.map(j=>`<a href="#career/${j[0]}"><h3>${j[1]}</h3><span><em>${j[2]}, ${j[3]}</em><em>${j[4]}</em></span></a>`).join('');
-$('#soc').innerHTML=social();
+$('#wins').innerHTML=wins(4);
 const wave=()=>$('#guy').innerHTML=`<svg viewBox="-125 -345 330 345"><g>${guy('wave')}</g></svg>`;wave();$('#contact').addEventListener('pointerenter',wave);
 /* a clicked tile grows into a card over the page; its address is #name or #name/part */
 const home=$('main'),veil=$('#page'),box=$('#card'),S=[['','Home'],['platforms','Platforms'],['career','Career'],['contact','Contact']];

@@ -1,5 +1,4 @@
 /* Coaching. Edit the words here. */
-const mail=(s,b)=>`mailto:suyashsingh1494@gmail.com?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`;
 const RUNGS=[
 ['Junior','Waiting to be told exactly what to do.','Pick one table you use a lot. Write down where every column comes from.'],
 ['Mid-level','Finishing the task without asking who it’s for.','Before your next task, write one line on who uses the result and what they’ll decide with it.'],
@@ -9,7 +8,6 @@ const HELP=[
 ['Growing from senior to staff','Choosing problems that matter to the company, and getting people behind them.'],
 ['Solving data problems','Talking a problem through out loud: what the data can tell you, what could go wrong, and what to do first.'],
 ['Moving into AI work','Most AI problems are data problems. You’re closer than you think.']];
-const ASK=mail('Data coaching','Hi Suyash,\n\nWhere I am now:\n\nWhere I want to be:\n\nWhat’s in the way:\n\n');
 const ladder=()=>`<div class="climb"><div class="stairs" role="group" aria-label="Your level now"><div class="hop" aria-hidden="true"><svg viewBox="-125 -345 330 345"><g>${guy('flag')}</g></svg></div>${RUNGS.map((r,i)=>`<button style="--i:${i}"><span>${r[0]}</span></button>`).join('')}</div><div class="tip" aria-live="polite"></div></div>`;
 const climb=(e,at=2)=>{const b=[...e.querySelectorAll('.stairs button')],hop=e.querySelector('.hop'),tip=e.querySelector('.tip');
  const go=(i,first)=>{b.forEach((x,j)=>x.setAttribute('aria-pressed',i==j));hop.style.setProperty('--i',i);tip.innerHTML=`<small>What usually holds people back</small><h3>${RUNGS[i][1]}</h3><small>Try this week</small><p>${RUNGS[i][2]}</p>`;

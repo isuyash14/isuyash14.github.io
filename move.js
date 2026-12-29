@@ -1,3 +1,5 @@
+/* always use the secure address */
+if(location.protocol=='http:'&&/(^|\.)suyashsingh\.com$/.test(location.hostname))location.replace('https:'+location.href.slice(5));
 /* Moving between the home page and the blog. Tiles that match on both pages are given the same name, so the browser slides one into the other.
    Browsers without this feature simply open the page. */
 (()=>{const root=document.documentElement,PAIR=[['nav','menu'],['#thoughts,.feed','side'],['#platforms,.topstory','main']],
