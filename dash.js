@@ -49,13 +49,13 @@ $('#jobs').innerHTML=JOB.map(j=>`<a href="#career/${j[0]}"><h3>${j[1]}</h3><span
 $('#soc').innerHTML=social();
 const wave=()=>$('#guy').innerHTML=`<svg viewBox="-125 -345 330 345"><g>${guy('wave')}</g></svg>`;wave();$('#contact').addEventListener('pointerenter',wave);
 /* a clicked tile grows into a card over the page; its address is #name or #name/part */
-const home=$('main'),veil=$('#page'),box=$('#card'),S=[['','Home'],['platforms','Platforms'],['leadership','Leadership'],['projects','Projects'],['patents','Patents'],['thoughts','Thoughts'],['career','Career'],['contact','Contact'],['skills','Skills'],...($('#coaching')?[['coaching','Coaching']]:[])];
-$('#links').innerHTML=S.map(([i,n])=>`<a href="#${i}">${n}</a>`).join('');
+const home=$('main'),veil=$('#page'),box=$('#card'),S=[['','Home'],['platforms','Platforms'],['career','Career'],['contact','Contact']];
+$('#links').innerHTML=S.map(([i,n])=>`<a href="#${i}">${n}</a>`).join('').replace('</a>','</a><a href="blog/">Blog</a>');
 $$('main>.t').forEach(t=>{const n=t.id;t.insertAdjacentHTML('beforeend',`<a class="open" href="#${n}" aria-label="Open ${t.querySelector('h2')?t.querySelector('h2').textContent:n=='places'?'places I’ve lived':'about me'}"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9.5 2.5h4v4M13.5 2.5l-5 5M6.5 13.5h-4v-4M2.5 13.5l5-5"/></svg></a>`);
  t.addEventListener('click',e=>{/* the path is fixed when the click starts, so it still counts if a toy redraws itself */if(!e.composedPath().some(x=>x.matches&&x.matches('a,button,input,canvas,.toy,details,.climb'))&&!String(getSelection()))go('#'+n)})});
 let from=null,opened=null,here=location.hash;
 const where=()=>{let[id,sub]=decodeURIComponent(here.slice(1)).split('/');if(id=='platforms')id=PID[curP];if(id=='resume'||id=='ask')id='contact';if(id=='portfolio')id='career';return[id,sub]};
-const paint=(id,sub)=>{const P=PAGE[id]&&PAGE[id]();watch=null;$$('#links a').forEach(a=>{const k=a.hash.slice(1);k==(P?P.tile:'')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+const paint=(id,sub)=>{const P=PAGE[id]&&PAGE[id]();watch=null;$$('#links a[href^="#"]').forEach(a=>{const k=a.hash.slice(1);k==(P?P.tile:'')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  if(from)document.getElementById(from).style.visibility='';
  if(!P){$('#links').scrollLeft=0;veil.hidden=true;box.innerHTML='';home.inert=false;document.body.classList.remove('deep');document.title='Suyash Singh, Data Engineering Leader';if(PLAT[curP])PLAT[curP][6]($('#panel .toy'));if(from)document.getElementById(from).querySelector('.open').focus({preventScroll:true});opened=from=null;return}
  opened=id;from=P.tile;const t=document.getElementById(from),r=t.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-140)t.scrollIntoView({block:'center',behavior:'instant'});t.style.visibility='hidden';

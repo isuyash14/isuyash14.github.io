@@ -153,3 +153,6 @@ nav{width:max-content}
 .plat h2{flex:none}@media(min-width:641px){.track{height:76px}.gate i{height:42px}.tk{width:56px}.live i{bottom:20px}}
 @media(max-width:1080px){.pat:nth-child(n),.port:nth-child(n){grid-column:span 12}}@media(min-width:641px) and (max-width:1080px){#certs{grid-template-columns:1fr 1fr;gap:0 40px}.cert+.cert{border-top:0}}
 @media(max-width:640px){#tabs{padding:0 30px 0 12px;margin-left:-4px;mask:linear-gradient(90deg,#0000,#000 14px calc(100% - 28px),#0000)}}
+/* ways into the blog */
+.top2{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-right:44px;min-height:22px}.toblog{color:var(--ac);font-size:15px;font-weight:500;text-underline-offset:3px;text-decoration-thickness:1px;white-space:nowrap}
+@media(max-width:640px){#links{-webkit-mask:none;mask:none}#links a:nth-child(n){order:0;padding-inline:5.5px}.toblog{padding:10px 0;margin:-10px 0}}
