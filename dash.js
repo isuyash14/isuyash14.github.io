@@ -28,11 +28,9 @@ let curP=0;const PID=['atlas','pluto','slam','watcher','eccho','kyd','provenant'
 for(const k in OWN){const p=OWN[k];PLAT.push([p.t,p.t,p.short,[p.nums[0],p.nums[1]].map(n=>[n[0],n[2]||n[1]]),0,0,e=>e.innerHTML=`<${k}-anim mini></${k}-anim>`])}
 const show=(i,f)=>{curP=i;const p=PLAT[i];watch=null;$('#panel').innerHTML=`<div class="toy" style=""></div><div class="info"><div><h3>${p[1]}</h3><p>${p[2]} <a href="#${PID[i]}">${OWN[PID[i]]||PF[PID[i]].anim?'Watch it work':'Read more'}</a></p></div><ul>${p[3].map(m=>`<li><b>${m[0]}</b>${m[1]}</li>`).join('')}</ul></div>`;p[6]($('#panel .toy'));$$('#tabs button').forEach((b,j)=>{b.setAttribute('aria-selected',i==j);b.tabIndex=i==j?0:-1;if(i==j&&b.offsetParent)$('#tabs').scrollTo({left:b.offsetLeft-40,behavior:'instant'});if(f&&i==j)b.focus({preventScroll:true})})};
 $('#tabs').innerHTML=PLAT.map(p=>`<button role="tab">${p[0]}</button>`).join('');$$('#tabs button').forEach((b,i)=>{b.onclick=()=>show(i);b.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d)show((i+d+PLAT.length)%PLAT.length,1)}});show(0);
-/* thoughts: edit thoughts.js for the short ones, posts.json for essays */
-const pin=i=>{const p=PINS[i];$$('#seg button').forEach((b,j)=>b.setAttribute('aria-pressed',i==j));$('#pin').innerHTML=`<small>Pinned</small><h3>${p.t}</h3>${p.list.map((x,j)=>`<details name="pin"><summary><i>${j+1}</i><span>${x[0].replace(/\.$/,'')}</span></summary><p>${x[1][0].toUpperCase()+x[1].slice(1)}</p></details>`).join('')}`;$('.reel').scrollTop=0};
-$('#seg').innerHTML=PINS.map(x=>`<button>${x.tab}</button>`).join('');$$('#seg button').forEach((b,j)=>b.onclick=()=>pin(j));pin(0);
-$('#feed').innerHTML=NOTES.map(n=>`<details name="feed"><summary><small>${n[1].replace(' 2026','')}</small><span>${n[2]}</span></summary>${n[3].map(x=>`<p>${x}</p>`).join('')}</details>`).join('');
-fetch('posts.json').then(r=>r.json()).then(P=>{window.POSTS=P;if(opened=='thoughts')paint(...where())}).catch(()=>{});
+/* blogs and thoughts: the list is made by build-blog.mjs */
+const ago=iso=>{const d=new Date(iso+'T12:00Z'),near=Date.now()-d<330*864e5;return d.toLocaleDateString('en-GB',near?{day:'numeric',month:'short',timeZone:'UTC'}:{month:'short',year:'numeric',timeZone:'UTC'}).replace('Sept','Sep')};
+$('#feed').innerHTML=FEED.map(n=>`<details name="feed"><summary><small>${ago(n.iso)}${n.kind?`<i class="kind">${n.kind}</i>`:''}</small><span>${n.t}</span></summary><div class="in">${n.body}</div></details>`).join('');
 /* projects */
 const PJ=PROJ.map(p=>[p[1],p[4],p[5],p[0]]);
 let pi=0,auto;const pj=i=>{pi=(i+PJ.length)%PJ.length;const e=$('#pj'),p=PJ[pi];e.className='';void e.offsetWidth;e.className='sw';e.innerHTML=`<strong>${p[0]}</strong><h3>${p[1]}</h3><p>${p[2]} <a href="#projects/${p[3]}">Read more</a></p>`;$('#dots').innerHTML=PJ.map((_,j)=>`<i class="${j==pi?'on':''}"></i>`).join('')};pj(0);
