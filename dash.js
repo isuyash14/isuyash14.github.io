@@ -47,20 +47,21 @@ $('#jobs').innerHTML=JOB.map(j=>`<a href="#career/${j[0]}"><h3>${j[1]}</h3><span
 $('#wins').innerHTML=wins(4);
 const wave=()=>$('#guy').innerHTML=`<svg viewBox="-125 -345 330 345"><g>${guy('wave')}</g></svg>`;wave();$('#contact').addEventListener('pointerenter',wave);
 /* a clicked tile grows into a card over the page; its address is #name or #name/part */
-const home=$('main'),veil=$('#page'),box=$('#card'),S=[['','Home'],['platforms','Platforms'],['career','Career'],['contact','Contact']];
+let box=$('#card'),endSwipe=()=>{};const home=$('main'),veil=$('#page'),S=[['','Home'],['platforms','Platforms'],['career','Career'],['contact','Contact']];
 $('#links').innerHTML=S.map(([i,n])=>`<a href="#${i}">${n}</a>`).join('').replace('</a>','</a><a href="blog/">Blog</a>');
 $$('main>.t').forEach(t=>{const n=t.id;t.insertAdjacentHTML('beforeend',`<a class="open" href="#${n}" aria-label="Open ${t.querySelector('h2')?t.querySelector('h2').textContent:n=='places'?'places I’ve lived':'about me'}"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9.5 2.5h4v4M13.5 2.5l-5 5M6.5 13.5h-4v-4M2.5 13.5l5-5"/></svg></a>`);
  t.addEventListener('click',e=>{/* the path is fixed when the click starts, so it still counts if a toy redraws itself */if(!e.composedPath().some(x=>x.matches&&x.matches('a,button,input,canvas,.toy,details,.climb'))&&!String(getSelection()))go('#'+n)})});
 let from=null,opened=null,here=location.hash;
 const where=()=>{let[id,sub]=decodeURIComponent(here.slice(1)).split('/');if(id=='platforms')id=PID[curP];if(id=='resume'||id=='ask')id='contact';if(id=='portfolio')id='career';return[id,sub]};
+const fill=(el,id,P)=>{el.innerHTML=`<button class="shut" aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button><div class="wrap">${P.html}</div>`;el.className=PF[id]?'wide':'';el.setAttribute('aria-label',P.t);el.dataset.tile=P.tile};
 const paint=(id,sub)=>{const P=PAGE[id]&&PAGE[id]();watch=null;$$('#links a[href^="#"]').forEach(a=>{const k=a.hash.slice(1);k==(P?P.tile:'')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  if(from)document.getElementById(from).style.visibility='';
  if(!P){$('#links').scrollLeft=0;veil.hidden=true;box.innerHTML='';home.inert=false;document.body.classList.remove('deep');document.title='Suyash Singh, Data Engineering Leader';if(PLAT[curP])PLAT[curP][6]($('#panel .toy'));if(from)document.getElementById(from).querySelector('.open').focus({preventScroll:true});opened=from=null;return}
  opened=id;from=P.tile;const t=document.getElementById(from),r=t.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-140)t.scrollIntoView({block:'center',behavior:'instant'});t.style.visibility='hidden';
- box.innerHTML=`<button class="shut" aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button><div class="wrap">${P.html}</div>`;box.className=PF[id]?'wide':'';box.setAttribute('aria-label',P.t);veil.hidden=false;home.inert=true;document.body.classList.add('deep');document.title=P.t+', Suyash Singh';box.scrollTop=0;P.run&&P.run(box);
+ fill(box,id,P);veil.hidden=false;home.inert=true;document.body.classList.add('deep');document.title=P.t+', Suyash Singh';box.scrollTop=0;P.run&&P.run(box);
  const part=sub&&document.getElementById('p-'+sub);if(part&&'open' in part)part.open=true;if(part)part.scrollIntoView({behavior:'instant'});box.querySelector('h2').focus({preventScroll:true});const now=$('#links a[aria-current]');if(now)$('#links').scrollTo({left:now.offsetLeft-$('#links').offsetLeft-24,behavior:calm?'auto':'smooth'})};
 /* the tile and the card share one name, so the browser grows one into the other and shrinks it back */
-const route=()=>{const[id,sub]=where(),next=((PAGE[id]&&PAGE[id]())||{}).tile,was=!opened,t=document.getElementById(was?next:from);if(calm||!document.startViewTransition||!t||!was==!!next){paint(id,sub);return}
+const route=()=>{endSwipe();const[id,sub]=where(),next=((PAGE[id]&&PAGE[id]())||{}).tile,was=!opened,t=document.getElementById(was?next:from);if(calm||!document.startViewTransition||!t||!was==!!next){paint(id,sub);return}
  (was?t:box).style.viewTransitionName='tile';
  const v=document.startViewTransition(()=>{paint(id,sub);t.style.viewTransitionName=was?'':'tile';box.style.viewTransitionName=was?'tile':''});v.ready.catch(()=>{});v.finished.catch(()=>{}).then(()=>{t.style.viewTransitionName=box.style.viewTransitionName=''})};
 const go=h=>{h=h=='#'?'':h;if(h==here)return;here=h;try{history.pushState(null,'',h||location.pathname+location.search)}catch{}route()},shut=()=>opened&&go('#');

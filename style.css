@@ -210,3 +210,5 @@ body:not(.lit) #note input{color-scheme:dark}
 .follow li a:hover{color:var(--on);border-color:transparent;background:linear-gradient(90deg,var(--f),var(--t)) border-box;box-shadow:0 6px 24px -4px color-mix(in srgb,var(--t),transparent 25%);transform:translateY(-1px)}
 .follow li a:focus-visible{outline:2px solid var(--t);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.follow li a{transition:none}.follow li a:hover{transform:none}}
+/* swipe an opened platform: two tiles share the same spot while one slides out and the other in */
+#page>#card{grid-area:1/1}#card[data-tile=platforms]{touch-action:pan-y pinch-zoom}#page.slide{overflow:clip}#page.slide>#card{will-change:transform}
