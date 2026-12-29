@@ -156,3 +156,19 @@ nav{width:max-content}
 /* ways into the blog */
 .top2{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-right:44px;min-height:22px}.toblog{color:var(--ac);font-size:15px;font-weight:500;text-underline-offset:3px;text-decoration-thickness:1px;white-space:nowrap}
 @media(max-width:640px){#links{-webkit-mask:none;mask:none}#links a:nth-child(n){order:0;padding-inline:5.5px}.toblog{padding:10px 0;margin:-10px 0}}
+/* follow buttons: X, LinkedIn, Substack */
+.follow{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0}.follow a{display:flex;align-items:center;gap:7px;padding:8px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--up);color:var(--ink);font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap}.follow a:hover{border-color:var(--ac);color:var(--ac)}.follow svg{flex:none}
+@media(max-width:640px){.follow a{padding:10px 12px}}
+/* follow and newsletter, above Thoughts */
+.fol{background:var(--tile);border:1px solid var(--ln);border-radius:18px;padding:14px 16px 14px 22px;display:grid;align-content:center}.fol>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 12px}.fol>div+div{margin-top:12px;padding-top:12px;border-top:1px solid var(--ln)}.fol p{font-size:14px;line-height:1.4;color:var(--dim)}.fol p b{display:block;font-size:15px;font-weight:600;color:var(--ink)}.fol .follow{gap:6px}.fol .follow a{padding:8px 10px}
+@media(min-width:1081px){.fol{grid-area:1/9/2/13}#summary{grid-area:1/1/3/6}#places{grid-area:1/6/3/9}#thoughts{grid-area:2/9/4/13}#platforms{grid-area:3/1/4/9}}
+@media(max-width:1080px){.fol{grid-column:1/-1}}
+@media(max-width:640px){#summary{order:-10}.fol{order:-9;padding:16px 18px}.fol .follow{width:100%}.fol .follow li{flex:1}.fol .follow a{justify-content:center;padding:11px 8px}}
+/* home to blog and back: matching tiles slide into their new places and the menu stays put. See move.js */
+@view-transition{navigation:auto}
+.moving::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.22,.8,.2,1)}
+.moving::view-transition-old(main),.moving::view-transition-new(main),.moving::view-transition-old(side),.moving::view-transition-new(side){width:100%;height:100%;object-fit:cover;object-position:0 0;overflow:clip;border-radius:18px}
+.moving::view-transition-old(root){animation:goes .22s ease-in both}.moving::view-transition-new(root){animation:comes .42s .1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes goes{to{opacity:0;transform:translateX(calc(var(--way,1)*-28px))}}@keyframes comes{from{opacity:0;transform:translateX(calc(var(--way,1)*28px))}}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+.fol>div+div{flex-wrap:nowrap}.fol .btn{flex:none}
