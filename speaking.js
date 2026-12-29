@@ -1,6 +1,5 @@
 /* Speaking and awards. Edit the words here. The first four show on the tile. */
 const WINS=[
-['2nd place','Company hackathon, with Atlas','TikTok'],
 ['Rockstar Award','For 2024','TikTok'],
 ['200+','People in the data community I led','Slalom'],
 ['Prize','Data visualization competition, 2018','University of Illinois'],
